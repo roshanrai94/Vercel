@@ -4,9 +4,31 @@ import { GALLERY_PHOTOS, GalleryPhotoItem } from '../data/siteConfig';
 import { OptimizedImage } from './OptimizedImage';
 import { InstagramProfileEmbed } from './InstagramProfileEmbed';
 
+const INSTAGRAM_EMBED_SCRIPT_SRC = 'https://www.instagram.com/embed.js';
+
 export const Gallery: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    const processEmbeds = () => {
+      window.instgrm?.Embeds.process();
+    };
+
+    const existingScript = document.querySelector<HTMLScriptElement>(
+      `script[src="${INSTAGRAM_EMBED_SCRIPT_SRC}"]`
+    );
+
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.src = INSTAGRAM_EMBED_SCRIPT_SRC;
+      script.async = true;
+      script.onload = processEmbeds;
+      document.body.appendChild(script);
+    } else {
+      processEmbeds();
+    }
+  }, []);
 
   const categories = ['ALL', ...Array.from(new Set(GALLERY_PHOTOS.map((p) => p.category)))];
 
@@ -110,22 +132,33 @@ export const Gallery: React.FC = () => {
           ))}
         </div>
 
-        {/* Blush Fashion Store Official Instagram Profile Embed */}
+        {/* Official Instagram Profiles (Side-by-Side 2-Column Desktop / 1-Column Mobile) */}
         <div className="pt-12 border-t border-[var(--border)] space-y-8">
           <div className="max-w-2xl mx-auto text-center space-y-2">
-            <p className="section-eyebrow">Boutique Feed · Namnang, Gangtok</p>
+            <p className="section-eyebrow">Official Instagram Feeds · Namnang, Gangtok</p>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text)]">
-              Blush Fashion Store on Instagram
+              Cutting Edge &amp; Blush on Instagram
             </h3>
             <p className="text-sm sm:text-base text-[var(--text-muted)]">
-              Explore seasonal arrivals, Sikkimese ethnic wear, and contemporary collections directly from our boutique profile.
+              Follow our latest hair transformations, bridal styling, and boutique collections directly from both official Gangtok studio profiles.
             </p>
           </div>
 
-          <InstagramProfileEmbed
-            profileUrl="https://www.instagram.com/blush.clothingstore/"
-            handleLabel="@blush.clothingstore"
-          />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+            <InstagramProfileEmbed
+              profileUrl="https://www.instagram.com/cuttingedge_hair_salon_gtk__/"
+              label="Cutting Edge Hair & Beauty · Salon & Bridal"
+              handleLabel="@cuttingedge_hair_salon_gtk__"
+              accentColor="var(--salon)"
+            />
+
+            <InstagramProfileEmbed
+              profileUrl="https://www.instagram.com/blush.clothingstore/"
+              label="Blush Fashion Store · Boutique & Ethnic Wear"
+              handleLabel="@blush.clothingstore"
+              accentColor="var(--blush)"
+            />
+          </div>
         </div>
       </div>
 
