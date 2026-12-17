@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { GALLERY_PHOTOS, GalleryPhotoItem } from '../data/siteConfig';
 import { OptimizedImage } from './OptimizedImage';
+import { InstagramProfileEmbed } from './InstagramProfileEmbed';
 
 export const Gallery: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -107,6 +108,24 @@ export const Gallery: React.FC = () => {
               </div>
             </button>
           ))}
+        </div>
+
+        {/* Blush Fashion Store Official Instagram Profile Embed */}
+        <div className="pt-12 border-t border-[var(--border)] space-y-8">
+          <div className="max-w-2xl mx-auto text-center space-y-2">
+            <p className="section-eyebrow">Boutique Feed · Namnang, Gangtok</p>
+            <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text)]">
+              Blush Fashion Store on Instagram
+            </h3>
+            <p className="text-sm sm:text-base text-[var(--text-muted)]">
+              Explore seasonal arrivals, Sikkimese ethnic wear, and contemporary collections directly from our boutique profile.
+            </p>
+          </div>
+
+          <InstagramProfileEmbed
+            profileUrl="https://www.instagram.com/blush.clothingstore/"
+            handleLabel="@blush.clothingstore"
+          />
         </div>
       </div>
 
