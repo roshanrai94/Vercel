@@ -1,14 +1,8 @@
 import React from 'react';
-import { PhoneCall, MessageCircle, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { OptimizedImage } from './OptimizedImage';
-import { SITE_CONFIG, buildWhatsAppUrl } from '../data/siteConfig';
-import { trackEvent } from '../utils/analytics';
 
 export const Hero: React.FC = () => {
-  const heroWhatsAppUrl = buildWhatsAppUrl(
-    'Hi Shova, I would like to book an appointment or inquire about your businesses in Gangtok.'
-  );
-
   const metrics = [
     { value: '20+', label: 'Years in Business' },
     { value: '3', label: 'Gangtok Enterprises' },
@@ -21,7 +15,7 @@ export const Hero: React.FC = () => {
       <div className="site-container">
         {/* Split Hero Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          {/* Left Column: Core Identity & Conversion CTAs */}
+          {/* Left Column: Core Identity */}
           <div className="lg:col-span-7 space-y-6">
             <p className="section-eyebrow inline-flex items-center gap-2">
               <MapPin className="w-4 h-4 shrink-0 text-[var(--gold)]" aria-hidden="true" />
@@ -37,52 +31,6 @@ export const Hero: React.FC = () => {
               Pickles—bringing beauty, fashion, and organic Himalayan flavours to Gangtok for over
               20 years.
             </p>
-
-            {/* Primary Conversion Buttons with subtle gold glow behind CTA */}
-            <div className="relative pt-2">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -inset-x-6 -top-4 -bottom-4 rounded-full blur-2xl"
-                style={{
-                  background:
-                    'radial-gradient(ellipse at 25% 50%, rgba(212, 169, 79, 0.16) 0%, transparent 65%)',
-                }}
-              />
-
-              <div className="relative flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <a
-                  href={heroWhatsAppUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() =>
-                    trackEvent('whatsapp_click', {
-                      category: 'conversion',
-                      label: 'hero_book_whatsapp',
-                      business: 'general',
-                    })
-                  }
-                  className="btn-whatsapp"
-                >
-                  <MessageCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>Book on WhatsApp</span>
-                </a>
-
-                <a
-                  href={SITE_CONFIG.phoneHref}
-                  onClick={() =>
-                    trackEvent('call_click', {
-                      category: 'conversion',
-                      label: 'hero_call_now',
-                      business: 'general',
-                    })
-                  }
-                  className="btn-secondary"
-                >
-                  <PhoneCall className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>Call Now · {SITE_CONFIG.phoneDisplay}</span>
-                </a>
-              </div>
-            </div>
           </div>
 
           {/* Right Column: Priority Portrait Image with soft dark gradient overlay */}
