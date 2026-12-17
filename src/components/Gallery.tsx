@@ -111,16 +111,19 @@ export const Gallery: React.FC = () => {
               aria-label={`Open full-size image: ${item.title}`}
               className="group card-elevated text-left overflow-hidden cursor-pointer"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]">
-                <OptimizedImage
-                  webpSrc={item.webp}
-                  fallbackSrc={item.fallback}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  imgClassName="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  fallbackTitle={item.title}
-                />
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]">
+                <div className="absolute inset-2 flex items-center justify-center">
+                  <OptimizedImage
+                    webpSrc={item.webp}
+                    fallbackSrc={item.fallback}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    className="w-full h-full flex items-center justify-center"
+                    imgClassName="max-w-full max-h-full w-auto h-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                    fallbackTitle={item.title}
+                  />
+                </div>
               </div>
               <div className="p-5 space-y-1">
                 <p className="text-xs font-semibold text-[var(--gold)]">{item.category}</p>
@@ -173,10 +176,10 @@ export const Gallery: React.FC = () => {
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="card-static relative max-w-4xl w-full p-4 sm:p-6 space-y-4"
+            className="card-static relative max-w-4xl w-full max-h-[92vh] flex flex-col p-4 sm:p-6 gap-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3">
+            <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] pb-3 shrink-0">
               <div>
                 <p className="text-xs font-semibold text-[var(--gold)]">{activePhoto.category}</p>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text)]">
@@ -194,7 +197,7 @@ export const Gallery: React.FC = () => {
               </button>
             </div>
 
-            <div className="relative flex items-center justify-center bg-[var(--bg)] border border-[var(--border)] rounded-[12px] overflow-hidden max-h-[70vh]">
+            <div className="relative flex-1 min-h-0 flex items-center justify-center bg-[var(--bg)] border border-[var(--border)] rounded-[12px] overflow-hidden p-2">
               <OptimizedImage
                 webpSrc={activePhoto.webp}
                 fallbackSrc={activePhoto.fallback}
@@ -202,7 +205,8 @@ export const Gallery: React.FC = () => {
                 width={activePhoto.width}
                 height={activePhoto.height}
                 priority={true}
-                imgClassName="max-h-[70vh] w-auto max-w-full object-contain"
+                className="w-full h-full flex items-center justify-center"
+                imgClassName="max-h-[64vh] max-w-full w-auto h-auto object-contain"
               />
             </div>
 

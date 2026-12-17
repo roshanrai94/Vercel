@@ -58,16 +58,19 @@ export const Ventures: React.FC = () => {
                 style={{ borderTop: `3px solid ${styleTokens.accentVar}` }}
               >
                 {/* Business Photo */}
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]">
-                  <OptimizedImage
-                    webpSrc={biz.imageWebp}
-                    fallbackSrc={biz.imageFallback}
-                    alt={biz.imageAlt}
-                    width={biz.width}
-                    height={biz.height}
-                    imgClassName="w-full h-full object-cover"
-                    fallbackTitle={biz.name}
-                  />
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]">
+                  <div className="absolute inset-2 flex items-center justify-center">
+                    <OptimizedImage
+                      webpSrc={biz.imageWebp}
+                      fallbackSrc={biz.imageFallback}
+                      alt={biz.imageAlt}
+                      width={biz.width}
+                      height={biz.height}
+                      className="w-full h-full flex items-center justify-center"
+                      imgClassName="max-w-full max-h-full w-auto h-auto object-contain"
+                      fallbackTitle={biz.name}
+                    />
+                  </div>
                 </div>
 
                 {/* Card Body */}

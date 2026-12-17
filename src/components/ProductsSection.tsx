@@ -32,16 +32,19 @@ export const ProductsSection: React.FC = () => {
                 style={{ borderTop: '3px solid var(--zayel)' }}
               >
                 {product.imageFallback && (
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]">
-                    <OptimizedImage
-                      webpSrc={product.imageWebp}
-                      fallbackSrc={product.imageFallback}
-                      alt={product.imageAlt}
-                      width={960}
-                      height={917}
-                      imgClassName="w-full h-full object-cover"
-                      fallbackTitle={product.name}
-                    />
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg)] border-b border-[var(--border)]">
+                    <div className="absolute inset-2 flex items-center justify-center">
+                      <OptimizedImage
+                        webpSrc={product.imageWebp}
+                        fallbackSrc={product.imageFallback}
+                        alt={product.imageAlt}
+                        width={960}
+                        height={917}
+                        className="w-full h-full flex items-center justify-center"
+                        imgClassName="max-w-full max-h-full w-auto h-auto object-contain"
+                        fallbackTitle={product.name}
+                      />
+                    </div>
                   </div>
                 )}
 
