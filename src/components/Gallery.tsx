@@ -135,19 +135,26 @@ export const Gallery: React.FC = () => {
           ))}
         </div>
 
-        {/* Official Instagram Profiles (Side-by-Side 2-Column Desktop / 1-Column Mobile) */}
+        {/* Official Instagram Profiles (3-Column Desktop / Stacked Mobile) */}
         <div className="pt-12 border-t border-[var(--border)] space-y-8">
           <div className="max-w-2xl mx-auto text-center space-y-2">
             <p className="section-eyebrow">Official Instagram Feeds · Namnang, Gangtok</p>
             <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[var(--text)]">
-              Cutting Edge &amp; Blush on Instagram
+              Shova Rai, Cutting Edge &amp; Blush on Instagram
             </h3>
             <p className="text-sm sm:text-base text-[var(--text-muted)]">
-              Follow our latest hair transformations, bridal styling, and boutique collections directly from both official Gangtok studio profiles.
+              Follow updates on Zayel’s Organic Pickles, community mentorship, hair transformations, and boutique arrivals across all three official accounts.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <InstagramProfileEmbed
+              profileUrl="https://www.instagram.com/rais_hova/"
+              label="Mrs. Shova Rai · Founder, Pickles & Mentorship"
+              handleLabel="@rais_hova"
+              accentColor="var(--gold)"
+            />
+
             <InstagramProfileEmbed
               profileUrl="https://www.instagram.com/cuttingedge_hair_salon_gtk__/"
               label="Cutting Edge Hair & Beauty · Salon & Bridal"

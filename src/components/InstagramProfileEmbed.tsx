@@ -54,12 +54,12 @@ export const InstagramProfileEmbed: React.FC<InstagramProfileEmbedProps> = ({
         </div>
 
         {/* Official Instagram Native Embed Blockquote */}
-        <div className="w-full flex justify-center">
+        <div className="w-full overflow-x-auto flex justify-center">
           <blockquote
             className="instagram-media"
             data-instgrm-permalink={profileUrl}
             data-instgrm-version="14"
-            style={{ maxWidth: '540px', width: '100%', margin: '0 auto' }}
+            style={{ minWidth: '326px', maxWidth: '540px', width: '100%', margin: '0 auto' }}
           >
             <div className="rounded-[12px] bg-[var(--surface-2)] border border-[var(--border)] p-6 text-center space-y-2.5">
               <p className="font-serif text-lg font-semibold text-[var(--text)]">{label}</p>
